@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+:root {
+  --orbit-base: #0b0f14;
+  --orbit-panel: #121821;
+  --orbit-surface: #192230;
+  --orbit-border: #263347;
+  --orbit-text: #e8eff7;
+  --orbit-muted: #9bb0c9;
+  --orbit-amber: #f5a524;
+  --orbit-amber-hover: #f7b74a;
+  --orbit-ok: #2dd4a0;
+  --orbit-err: #f05d5e;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--orbit-base);
+    color: var(--orbit-text);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type='file']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--orbit-amber);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #263347 #0b0f14;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0b0f14;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #263347;
+    border-radius: 4px;
+    border: 2px solid #0b0f14;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #3e5370;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: #0b0f14;
+  }
+}
+
+.cm-orbit-host {
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cm-orbit-host:focus-within {
+  border-color: var(--orbit-amber);
+  box-shadow: 0 0 0 1px var(--orbit-amber);
+}
+
+.cm-orbit-host .cm-editor {
+  background-color: var(--orbit-base);
+  color: var(--orbit-text);
+  font-size: 13.5px;
+  line-height: 1.5;
+  min-height: 84px;
+  max-height: 180px;
+}
+
+.cm-orbit-host .cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-orbit-host .cm-orbit-table,
+.cm-orbit-host .cm-orbit-table span {
+  color: var(--orbit-ok) !important;
+  font-weight: 500 !important;
+}
+
+.cm-orbit-host .cm-orbit-column,
+.cm-orbit-host .cm-orbit-column span {
+  color: var(--orbit-text) !important;
+  font-weight: 400 !important;
+}
+
+.cm-orbit-host .cm-scroller {
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  min-height: 84px;
+  overflow: auto;
+}
+
+.cm-orbit-host .cm-gutters {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  min-height: 100%;
+  background-color: #0e141c;
+  color: #6e849e;
+  border-right: 1px solid var(--orbit-border);
+}
+
+.cm-orbit-host .cm-activeLine {
+  background-color: rgba(25, 34, 48, 0.72);
+}
+
+.cm-orbit-host .cm-activeLineGutter {
+  background-color: #192230;
+  color: var(--orbit-text);
+}
+
+.cm-orbit-host .cm-content {
+  padding: 12px 0;
+  caret-color: var(--orbit-amber);
+}
+
+.cm-orbit-host .cm-cursor {
+  border-left-color: var(--orbit-amber);
+}
+
+.cm-orbit-host .cm-selectionBackground {
+  background-color: rgba(245, 165, 36, 0.24) !important;
+}
+
+.cm-orbit-host .cm-tooltip,
+.cm-tooltip.cm-tooltip-autocomplete {
+  background-color: var(--orbit-panel);
+  border: 1px solid var(--orbit-border);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  color: var(--orbit-text);
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  z-index: 60;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete > ul,
+.cm-tooltip.cm-tooltip-autocomplete > ul {
+  padding: 4px 0;
+  max-height: 220px;
+  font-size: 12.5px;
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete > ul > li,
+.cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  padding: 5px 10px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected],
+.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background-color: #1f2c3f;
+  color: var(--orbit-text);
+  border-left-color: var(--orbit-amber);
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete .cm-completionMatchedText,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionMatchedText {
+  color: var(--orbit-amber);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete .cm-completionDetail,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionDetail {
+  color: var(--orbit-muted);
+  font-style: normal;
+  font-size: 11px;
+  margin-left: 8px;
+  opacity: 1;
+}
+
+.cm-orbit-host .cm-tooltip .cm-completionInfo,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionInfo,
+.cm-tooltip.cm-completionInfo {
+  background-color: #0e141c;
+  border: 1px solid var(--orbit-border);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  color: #c6d4e5;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-property,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-property {
+  color: #7cc4ff;
+  opacity: 1;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-type,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-type {
+  color: var(--orbit-ok);
+  opacity: 1;
+}
+
+.cm-orbit-host .cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-keyword,
+.cm-tooltip.cm-tooltip-autocomplete .cm-completionIcon-keyword {
+  color: var(--orbit-amber);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
