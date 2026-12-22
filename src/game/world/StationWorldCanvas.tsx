@@ -56,20 +56,22 @@ interface WorldSprites {
   repairDrone?: HTMLImageElement;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 const ASSET_MANIFEST: Partial<Record<keyof WorldSprites, string>> = {
-  orbitalBackdrop: '/assets/orbital-backdrop.jpg',
-  engineRoomBg: '/assets/engine-room-bg.jpg',
-  maintenanceDeckBg: '/assets/maintenance-deck-bg.jpg',
-  reactorChamberBg: '/assets/reactor-chamber-bg.jpg',
-  stationHub: '/assets/station-hub.png',
-  stationBay: '/assets/station-bay.png',
-  cargoShuttle: '/assets/cargo-shuttle.png',
-  machineSilo: '/assets/machine-silo.png',
-  machineGate: '/assets/machine-gate-25d.png',
-  machineCore: '/assets/machine-core.png',
-  machineJoin: '/assets/machine-join.png',
-  machineReactor: '/assets/machine-reactor.png',
-  repairDrone: '/assets/repair-drone.png',
+  orbitalBackdrop: `${BASE}assets/orbital-backdrop.jpg`,
+  engineRoomBg: `${BASE}assets/engine-room-bg.jpg`,
+  maintenanceDeckBg: `${BASE}assets/maintenance-deck-bg.jpg`,
+  reactorChamberBg: `${BASE}assets/reactor-chamber-bg.jpg`,
+  stationHub: `${BASE}assets/station-hub.png`,
+  stationBay: `${BASE}assets/station-bay.png`,
+  cargoShuttle: `${BASE}assets/cargo-shuttle.png`,
+  machineSilo: `${BASE}assets/machine-silo.png`,
+  machineGate: `${BASE}assets/machine-gate-25d.png`,
+  machineCore: `${BASE}assets/machine-core.png`,
+  machineJoin: `${BASE}assets/machine-join.png`,
+  machineReactor: `${BASE}assets/machine-reactor.png`,
+  repairDrone: `${BASE}assets/repair-drone.png`,
 };
 
 interface HitBox {
@@ -2534,9 +2536,8 @@ export function StationWorldCanvas({
       ctx.fillText(gaugeText, w - gW / 2 - 14, 22.5);
 
       // Top-left Sector nameplate (capped so it never overlaps the gauge)
-      const sectorText = `S${String(activeLevel.order).padStart(2, '0')} ${activeLevel.sector.toUpperCase()} // ${
-        sectorSolvedNow ? 'ONLINE' : 'EM CRISE'
-      }`;
+      const sectorText = `S${String(activeLevel.order).padStart(2, '0')} ${activeLevel.sector.toUpperCase()} // ${sectorSolvedNow ? 'ONLINE' : 'EM CRISE'
+        }`;
       const maxNameW = Math.max(110, w - gW - 38);
       ctx.font = '700 10px ui-monospace, Menlo, monospace';
       const nameW = Math.min(maxNameW, Math.ceil(ctx.measureText(sectorText).width) + 18);
@@ -2587,12 +2588,12 @@ export function StationWorldCanvas({
         const previewTable = tablePreviews[0];
         const inputRows: Record<string, unknown>[] = previewTable
           ? previewTable.rows.map((arr) => {
-              const obj: Record<string, unknown> = {};
-              previewTable.columns.forEach((col, ci) => {
-                obj[col] = arr[ci];
-              });
-              return obj;
-            })
+            const obj: Record<string, unknown> = {};
+            previewTable.columns.forEach((col, ci) => {
+              obj[col] = arr[ci];
+            });
+            return obj;
+          })
           : [];
 
         // Output rows prepared early so feeder pipes can terminate at capacitor terminals
@@ -2919,12 +2920,12 @@ export function StationWorldCanvas({
         const previewTable = tablePreviews[0];
         const previewObjects: Record<string, unknown>[] = previewTable
           ? previewTable.rows.map((rowArr) => {
-              const obj: Record<string, unknown> = {};
-              previewTable.columns.forEach((col, ci) => {
-                obj[col] = rowArr[ci];
-              });
-              return obj;
-            })
+            const obj: Record<string, unknown> = {};
+            previewTable.columns.forEach((col, ci) => {
+              obj[col] = rowArr[ci];
+            });
+            return obj;
+          })
           : [];
         const getRowKey = (r: Record<string, unknown>): string =>
           String(r.id ?? r.beacon_code ?? r.code ?? r.valve_code ?? getRowShortLabel(r));
@@ -4615,7 +4616,7 @@ export function StationWorldCanvas({
       {mode === 'orbital' && !hoveredBay && (
         <div className="pointer-events-none absolute left-4 top-4 z-20 hidden max-w-[335px] items-start gap-2.5 rounded-md border border-[#2c3d54] bg-[#0e141c]/92 p-2.5 text-xs sm:flex">
           <img
-            src="/assets/commander-portrait.png"
+            src={`${import.meta.env.BASE_URL}assets/commander-portrait.png`}
             alt="Engenheira-Chefe Helena Vance"
             width={44}
             height={44}
@@ -4637,13 +4638,12 @@ export function StationWorldCanvas({
       {mode === 'orbital' && hoveredBay && (
         <div
           role="tooltip"
-          className={`pointer-events-none absolute left-4 top-4 z-20 max-w-[285px] rounded border bg-[#121821]/95 p-3 text-xs ${
-            hoveredBay.status === 'completed'
-              ? 'border-[#2dd4a0]'
-              : hoveredBay.status === 'active'
-                ? 'border-[#f5a524]'
-                : 'border-[#263347]'
-          }`}
+          className={`pointer-events-none absolute left-4 top-4 z-20 max-w-[285px] rounded border bg-[#121821]/95 p-3 text-xs ${hoveredBay.status === 'completed'
+            ? 'border-[#2dd4a0]'
+            : hoveredBay.status === 'active'
+              ? 'border-[#f5a524]'
+              : 'border-[#263347]'
+            }`}
         >
           <div className="flex items-center justify-between gap-2">
             <p className="font-mono font-bold text-[#e8eff7]">
@@ -4690,15 +4690,14 @@ export function StationWorldCanvas({
       {mode === 'sector' && hoveredBox && (
         <div
           role="tooltip"
-          className={`pointer-events-none absolute right-3 top-11 z-20 max-w-[245px] rounded border bg-[#121821]/95 p-2.5 text-xs ${
-            hoveredBox.tone === 'rejected'
-              ? 'border-[#f05d5e]'
-              : hoveredBox.tone === 'ok'
-                ? 'border-[#2dd4a0]'
-                : hoveredBox.tone === 'ghost'
-                  ? 'border-[#f5a524]'
-                  : 'border-[#263347]'
-          }`}
+          className={`pointer-events-none absolute right-3 top-11 z-20 max-w-[245px] rounded border bg-[#121821]/95 p-2.5 text-xs ${hoveredBox.tone === 'rejected'
+            ? 'border-[#f05d5e]'
+            : hoveredBox.tone === 'ok'
+              ? 'border-[#2dd4a0]'
+              : hoveredBox.tone === 'ghost'
+                ? 'border-[#f5a524]'
+                : 'border-[#263347]'
+            }`}
         >
           <p className="font-semibold text-[#e8eff7]">{hoveredBox.title}</p>
           <p className="mt-0.5 text-[#9bb0c9]">{hoveredBox.subtitle}</p>
@@ -4857,15 +4856,15 @@ export function StationWorldCanvas({
                       : activeLevel.id === 'core-groupby'
                         ? 'Totais agrupados por setor. Passe o mouse nos blocos para detalhes.'
                         : 'Blocos de energia processados pelo reator. Passe o mouse para detalhes.'
-                  : !hasActiveRun
-                    ? stages.length > 2
-                      ? 'Circuito pré-montado pelo seu SQL. Clique em Executar.'
-                      : 'Digite WHERE, JOIN ou ORDER BY para acoplar máquinas.'
-                    : isSwarmMode
-                      ? `Modo Enxame (${maxInputRows} linhas)`
-                      : loopPaused
-                        ? 'Animação pausada. Passe o mouse nas cápsulas na esteira.'
-                        : 'Fluxo contínuo na esteira. Passe o mouse nas cápsulas.'}
+                    : !hasActiveRun
+                      ? stages.length > 2
+                        ? 'Circuito pré-montado pelo seu SQL. Clique em Executar.'
+                        : 'Digite WHERE, JOIN ou ORDER BY para acoplar máquinas.'
+                      : isSwarmMode
+                        ? `Modo Enxame (${maxInputRows} linhas)`
+                        : loopPaused
+                          ? 'Animação pausada. Passe o mouse nas cápsulas na esteira.'
+                          : 'Fluxo contínuo na esteira. Passe o mouse nas cápsulas.'}
           </p>
 
           <button
